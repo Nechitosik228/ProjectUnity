@@ -2,16 +2,29 @@ using UnityEngine;
 
 public class NPC : NPCBase
 {
-    protected override void OnTickAi(float dt)
+    protected override void OnTickAi(float deltaTime)
+    {
+        switch (_CurrentState)
+        {
+            case AIState.Idle:
+                break;
+            case AIState.Patrol:
+                break;
+            case AIState.Chase:
+                break;
+            case AIState.Attack:
+                break;
+            default:
+                break;
+        }
+    }
+    protected override void OnTickAnim(float deltaTime)
     {
 
     }
-    protected override void OnTickPhysics(float dt)
+    protected override void OnTickPhisycs(float deltaTime)
     {
 
     }
-    protected override void OnTickAnim(float dt)
-    {
 
-    }
 }

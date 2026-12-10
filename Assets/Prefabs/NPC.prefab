@@ -876,6 +876,8 @@ GameObject:
   - component: {fileID: 531416996095472584}
   - component: {fileID: 386269024485384135}
   - component: {fileID: 2394412326109328334}
+  - component: {fileID: 1539327628049553501}
+  - component: {fileID: 2316702410323622617}
   m_Layer: 8
   m_Name: NPC
   m_TagString: Untagged
@@ -911,6 +913,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7acaa992ada6d724491f831fb7ddee80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
+  _Mover: {fileID: 2316702410323622617}
 --- !u!65 &386269024485384135
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -945,6 +948,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractor
   _main: {fileID: 531416996095472584}
+--- !u!195 &1539327628049553501
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3560277799315478424}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &2316702410323622617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3560277799315478424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c36f67aa8ed74a1448bf629912ad2e7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCMover
+  _patrolRadius: 5
+  _Agent: {fileID: 1539327628049553501}
 --- !u!1 &3602532652926025658
 GameObject:
   m_ObjectHideFlags: 0

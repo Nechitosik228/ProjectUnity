@@ -2115,6 +2115,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7834798885831066281}
   - component: {fileID: 7485318981277230513}
+  - component: {fileID: 2926458488253201707}
+  - component: {fileID: 8723398391477940039}
+  - component: {fileID: 6724512144574895578}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -2159,6 +2162,55 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0669093, y: 2.1670377, z: 0.8647275}
   m_Center: {x: -0.006013155, y: 1.0736736, z: 0.0053595304}
+--- !u!195 &2926458488253201707
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5524285589069348444}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 1
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &8723398391477940039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5524285589069348444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdd73a3a1f580bb478f4a59cb28fd707, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  _Mover: {fileID: 6724512144574895578}
+--- !u!114 &6724512144574895578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5524285589069348444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c36f67aa8ed74a1448bf629912ad2e7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCMover
+  _patrolRadius: 5
+  _Agent: {fileID: 2926458488253201707}
 --- !u!1 &5624048129562452342
 GameObject:
   m_ObjectHideFlags: 0
