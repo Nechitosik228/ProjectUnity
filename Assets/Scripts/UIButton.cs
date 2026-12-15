@@ -5,8 +5,7 @@ using UnityEngine.UI;
 public abstract class UIButton : MonoBehaviour
 {
     [SerializeField] protected Button _button;
-    [SerializeField] private TMP_Text _textField;
-    [SerializeField] protected ButtonType _type;
+    [SerializeField] protected TMP_Text _textField;
 
     protected EventBus _eventBus;
 
@@ -18,7 +17,6 @@ public abstract class UIButton : MonoBehaviour
     {
         _eventBus = GameManager.Instance._eventBus;
         _button.onClick.AddListener(SendPayLoad);
-        SetText();
     }
     protected virtual void DeInitialize()
     {
@@ -28,10 +26,7 @@ public abstract class UIButton : MonoBehaviour
     {
         DeInitialize();
     }
-    private void SetText()
-    {
-        _textField.text = _type.ToString();
-    }
+
     protected virtual void SendPayLoad()
     {
 

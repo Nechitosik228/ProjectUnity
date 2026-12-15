@@ -271,7 +271,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efecdc26534189a40a1273349a3bf634, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuButton
-  _i: 1
   _button: {fileID: 2354593189966923323}
   _textField: {fileID: 2060924011715887687}
-  _state: 0
+  _scaleFactor: 1.2
+  _scaleTime: 0.15
+  _scaleEase: 6
+  _DEscaleEase: 5
+  _type: 0

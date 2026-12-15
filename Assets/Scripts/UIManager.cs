@@ -4,6 +4,7 @@ public class UIManager : MonoBehaviour
 {
     public EventBus _eventBus { get; private set; }
     public UIState _currentUIState { get; private set; } = UIState.SYSTEM;
+    public UISubState _currentUISubState { get; private set; } = UISubState.GAMEPLAY;
 
     private ButtonType _type;
 
@@ -12,6 +13,37 @@ public class UIManager : MonoBehaviour
         _eventBus = eventBus;
         _eventBus.OnGameStateChanged += OnGameStateChanged;
         _eventBus.OnButtonType += GetButtonType;
+        _eventBus.OnInventoryButtonPressed += OnInventoryRequest;
+    }
+
+    private void UISubStateChangeRequest(UISubState newState)
+    {
+        if (_currentUIState != UIState.GAME) return;
+
+        // switch (newState)
+        // {
+        //     case UIState.GAME:
+        //         break;
+        //     case UIState.MENU:
+        //         break;
+        //     case UIState.LOADING:
+        //         break;
+        // }
+
+        _currentUISubState = newState;
+        _eventBus.OnUISubStateChangeTrigger(newState);
+    }
+
+    private void OnInventoryRequest()
+    {
+        if (_currentUISubState == UISubState.GAMEPLAY)
+        {
+            UISubStateChangeRequest(UISubState.INVENTORY);
+        }
+        else if (_currentUISubState == UISubState.INVENTORY)
+        {
+            UISubStateChangeRequest(UISubState.GAMEPLAY);
+        }
     }
 
     private void UIChangeRequest(UIState newState)
@@ -75,4 +107,10 @@ public enum UIState
     MENU = 2,
     LOADING = 3,
     SETTINGS = 4,
+}
+
+public enum UISubState
+{
+    GAMEPLAY = 0,
+    INVENTORY = 1,
 }

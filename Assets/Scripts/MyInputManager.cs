@@ -58,4 +58,9 @@ public class MyInputManager : MonoBehaviour
         Vector2 look = input.ReadValue<Vector2>();
         _eventBus.OnLookTrigger(look);
     }
+
+    public void OnInventoryButtonCallback(CallbackContext input)
+    {
+        _eventBus.OnInventoryButtonClickTrigger();
+    }
 }

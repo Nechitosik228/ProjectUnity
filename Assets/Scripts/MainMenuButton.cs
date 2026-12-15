@@ -9,6 +9,7 @@ public class MainMenuButton : UIButton, IPointerEnterHandler, IPointerExitHandle
     [SerializeField] private float _scaleTime = 0.15f;
     [SerializeField] private Ease _scaleEase = Ease.OutQuad;
     [SerializeField] private Ease _DEscaleEase = Ease.InQuad;
+    [SerializeField] protected ButtonType _type;
     private Sequence _clickSequence;
     private Tween _scaleTween;
 
@@ -16,6 +17,7 @@ public class MainMenuButton : UIButton, IPointerEnterHandler, IPointerExitHandle
     {
         base.Initialize();
         _originalScale = transform.localScale;
+        SetText();
     }
     protected override void DeInitialize()
     {
@@ -61,5 +63,9 @@ public class MainMenuButton : UIButton, IPointerEnterHandler, IPointerExitHandle
             _scaleTween.Kill();
         }
         _scaleTween = transform.DOScale(_originalScale, _scaleTime).SetEase(_DEscaleEase);
+    }
+    private void SetText()
+    {
+        _textField.text = _type.ToString();
     }
 }
