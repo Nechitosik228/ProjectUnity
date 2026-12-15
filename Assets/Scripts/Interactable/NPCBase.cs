@@ -12,6 +12,7 @@ public abstract class NPCBase : MonoBehaviour
     public AIState _CurrentState { get; protected set; }
 
     [SerializeField] protected NPCMover _Mover;
+    [SerializeField] protected NPCAnimator _Animator;
     protected List<PatrolPoint> _points = new List<PatrolPoint>();
     protected int _currentPointIndex = -1;
     protected float _lifeRadius = 10f;
@@ -19,12 +20,13 @@ public abstract class NPCBase : MonoBehaviour
     protected float _idleChance = 0.25f;
     protected float _timer = 5f;
     protected float _lastPointTime = 0f;
+    protected float _moveX = 0f;
     private void Start()
     {
         _Mover.Initialized(5f, _lifeRadius, 1f);
     }
 
-    private bool Timer()
+    public bool Timer()
     {
         bool t = false;
         _lastPointTime += Time.deltaTime;
@@ -71,5 +73,6 @@ public enum AIState
     Idle,
     Patrol,
     Chase,
+    IdleAnimation,
     Attack
 }

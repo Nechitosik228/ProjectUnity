@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 public class Enemy : NPCBase
@@ -12,6 +13,9 @@ public class Enemy : NPCBase
         {
             case AIState.Idle:
                 FindPointOfInterest();
+                break;
+            case AIState.IdleAnimation:
+                PlayAnimation();
                 break;
             case AIState.Patrol:
                 CheckPatrol();
@@ -35,10 +39,11 @@ public class Enemy : NPCBase
         }
         if (_Mover.IsTargetReached())
         {
+            _moveX = 1f;
             float rdchance = Random.Range(0, 1f);
             if (rdchance <= _idleChance)
             {
-                // ChangeState(AIState.Idle);
+                ChangeState(AIState.IdleAnimation);
                 return;
             }
             Debug.Log("hahaha");
@@ -52,6 +57,21 @@ public class Enemy : NPCBase
         }
 
     }
+
+    private void PlayAnimation()
+    {
+        _moveX = 0f;
+        if (Timer() == true)
+        {
+            ChangeState(AIState.Idle);
+        }
+    }
+
+    private void UpdateAnimation()
+    {
+        _Animator.RunAnimationNPC(_moveX);
+    }
+
     private void FindPointOfInterest()
     {
         Collider[] collider = Physics.OverlapSphere(_Mover._startPosition, _lifeRadius);
@@ -75,7 +95,7 @@ public class Enemy : NPCBase
     }
     protected override void OnTickAnim(float deltaTime)
     {
-
+        UpdateAnimation();
     }
     protected override void OnTickPhisycs(float deltaTime)
     {

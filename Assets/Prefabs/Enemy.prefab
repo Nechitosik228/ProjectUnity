@@ -2118,6 +2118,7 @@ GameObject:
   - component: {fileID: 2926458488253201707}
   - component: {fileID: 8723398391477940039}
   - component: {fileID: 6724512144574895578}
+  - component: {fileID: 1058154330277565518}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -2197,6 +2198,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _Mover: {fileID: 6724512144574895578}
+  _Animator: {fileID: 1058154330277565518}
 --- !u!114 &6724512144574895578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2209,8 +2211,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c36f67aa8ed74a1448bf629912ad2e7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCMover
-  _patrolRadius: 5
   _Agent: {fileID: 2926458488253201707}
+--- !u!114 &1058154330277565518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5524285589069348444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ced90a0e5ad3f44e9a8c7f0651baf0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimator
+  _anim: {fileID: 3524116288343043101}
 --- !u!1 &5624048129562452342
 GameObject:
   m_ObjectHideFlags: 0
@@ -3053,7 +3067,7 @@ Animator:
   m_GameObject: {fileID: 7873366851031887069}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: aa9e175725ba6094f8bed0a9cf328f6e, type: 3}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 904589dfe58041a4c8b67579e86d8981, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
