@@ -46,7 +46,7 @@ public class GameManager : MonoBehaviour
         }
 
         _currentGameState = newState;
-        _eventBus.OnGameChangeRequestTrigger(newState);
+        _eventBus.OnGameStateChangeTrigger(newState);
     }
     private void OnChangeScene(string name)
     {

@@ -63,4 +63,9 @@ public class MyInputManager : MonoBehaviour
     {
         _eventBus.OnInventoryButtonClickTrigger();
     }
+
+    public void OnPauseCallback(CallbackContext input)
+    {
+        _eventBus.OnPauseTrigger();
+    }
 }

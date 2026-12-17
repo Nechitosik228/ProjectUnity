@@ -14,6 +14,7 @@ public class EventBus
     public event Action<ButtonType> OnButtonType;
     public event Action OnInteractPressed;
     public event Action OnInventoryButtonPressed;
+    public event Action OnPausePressed;
     public event Action<UISubState> OnUISubStateChanged;
 
     public void TriggerMove(Vector2 data)
@@ -74,5 +75,10 @@ public class EventBus
     public void OnInventoryButtonClickTrigger()
     {
         OnInventoryButtonPressed?.Invoke();
+    }
+
+    public void OnPauseTrigger()
+    {
+        OnPausePressed?.Invoke();
     }
 }

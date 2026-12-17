@@ -14,10 +14,12 @@ public class UIManager : MonoBehaviour
         _eventBus.OnGameStateChanged += OnGameStateChanged;
         _eventBus.OnButtonType += GetButtonType;
         _eventBus.OnInventoryButtonPressed += OnInventoryRequest;
+        _eventBus.OnPausePressed += OnPauseRequest;
     }
 
     private void UISubStateChangeRequest(UISubState newState)
     {
+        Debug.Log(_currentUIState);
         if (_currentUIState != UIState.GAME) return;
 
         // switch (newState)
@@ -46,12 +48,27 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    private void OnPauseRequest()
+    {
+        if (_currentUISubState == UISubState.GAMEPLAY)
+        {
+            UISubStateChangeRequest(UISubState.PAUSE);
+        }
+        else if (_currentUISubState == UISubState.PAUSE)
+        {
+            UISubStateChangeRequest(UISubState.GAMEPLAY);
+        }
+    }
+
     private void UIChangeRequest(UIState newState)
     {
         if (_currentUIState == newState) return;
         switch (newState)
         {
+            case UIState.SYSTEM:
+                break;
             case UIState.GAME:
+                _currentUIState = UIState.GAME;
                 break;
             case UIState.MENU:
                 break;
@@ -113,4 +130,5 @@ public enum UISubState
 {
     GAMEPLAY = 0,
     INVENTORY = 1,
+    PAUSE = 2,
 }
